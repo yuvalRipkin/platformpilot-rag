@@ -1,6 +1,8 @@
 # platformpilot-rag
 
-The retrieval-augmented generation service for PlatformPilot — indexes platform knowledge and serves grounded answers to the rest of the system. Sibling repos: `platformpilot-infra`, `platformpilot-operator`, `platformpilot-integration-agent`, `platformpilot-manifests`. Phase 1, in progress.
+The retrieval-augmented generation service for [PlatformPilot](https://github.com/yuvalRipkin/platformpilot) — indexes platform knowledge and serves grounded, cited answers to the rest of the system. Sibling repos: `platformpilot-operator`, `platformpilot-infra`, `platformpilot-manifests`.
+
+Implemented and tested: markdown ingestion with replacement semantics, local MiniLM embeddings, pgvector retrieval with a similarity threshold and a no-LLM fallback, grounded Claude answers with citations, Prometheus metrics, Alembic migrations, and a bounded-thread-pool design for CPU-bound inference benchmarked under cgroup CPU quotas (see [Concurrency](#concurrency)). Not yet done: a Slack front-end and deployment through the manifests repo.
 
 ## Local development
 
